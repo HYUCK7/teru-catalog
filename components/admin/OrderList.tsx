@@ -89,6 +89,8 @@ function OrderItem({ order }: { order: Order }) {
             <div className="mb-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 src={order.design_image_url}
                 alt="선택 디자인"
                 className="h-24 w-24 rounded border object-cover"

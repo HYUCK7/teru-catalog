@@ -42,6 +42,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 src={image.image_url}
                 alt=""
                 className="h-full w-full object-cover"

@@ -27,6 +27,8 @@ export function DesignPicker({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                loading="lazy"
+                decoding="async"
                 src={image.image_url}
                 alt={`디자인 ${index + 1}`}
                 className="aspect-square w-full object-cover"

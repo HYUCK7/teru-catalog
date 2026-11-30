@@ -114,6 +114,8 @@ function SortableImage({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        loading="lazy"
+        decoding="async"
         src={image.image_url}
         alt=""
         className="h-20 w-20 cursor-grab rounded object-cover active:cursor-grabbing"
