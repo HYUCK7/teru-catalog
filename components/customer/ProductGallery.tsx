@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { ProductImage } from "@/lib/supabase/types";
 
@@ -25,10 +26,13 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={activeImage.image_url}
         alt=""
+        width={828}
+        height={828}
+        sizes="(max-width: 448px) 100vw, 448px"
+        priority
         className="aspect-square w-full object-cover"
       />
       {thumbnails.length > 0 && (
@@ -40,12 +44,12 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
               onClick={() => setActiveId(image.id)}
               className="h-16 w-16 flex-none overflow-hidden rounded bg-gray-100"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                loading="lazy"
-                decoding="async"
+              <Image
                 src={image.image_url}
                 alt=""
+                width={64}
+                height={64}
+                sizes="64px"
                 className="h-full w-full object-cover"
               />
             </button>

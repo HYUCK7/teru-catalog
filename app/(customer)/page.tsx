@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getSettings } from "@/lib/data/settings";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
@@ -7,15 +8,18 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const supabase = await createClient();
   const settings = await getSettings(supabase);
-  console.log(settings.intro)
+  console.log(settings.intro);
   return (
     <main className="mx-auto max-w-md p-4 text-center">
       {settings.logo_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={settings.logo_url}
           alt={settings.shop_name}
-          className="mx-auto my-4 h-16 object-contain"
+          width={256}
+          height={64}
+          sizes="256px"
+          priority
+          className="mx-auto my-4 h-16 w-auto object-contain"
         />
       ) : (
         <h1 className="my-4 text-2xl font-bold">
@@ -23,11 +27,14 @@ export default async function HomePage() {
         </h1>
       )}
       {settings.banner_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={settings.banner_url}
           alt=""
-          className="my-4 w-full rounded object-cover"
+          width={828}
+          height={414}
+          sizes="(max-width: 448px) 100vw, 448px"
+          priority
+          className="my-4 h-auto w-full rounded object-cover"
         />
       )}
       {settings.intro && (
@@ -37,13 +44,13 @@ export default async function HomePage() {
       )}
       <Link
         href="/menu"
-        className="rounded-full mt-6 block rounded bg-black py-4 text-lg font-medium text-white"
+        className="mt-6 block rounded rounded-full bg-black py-4 text-lg font-medium text-white"
       >
         m e n u !
       </Link>
       <Link
         href="/admin/login"
-         className="mt-3 block py-3 text-sm font-medium text-gray-700 opacity-30"
+        className="mt-3 block py-3 text-sm font-medium text-gray-700 opacity-30"
       >
         L O G I N
       </Link>

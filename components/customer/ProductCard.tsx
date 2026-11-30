@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { Product } from "@/lib/supabase/types";
 import Link from "next/link";
 
@@ -14,12 +15,12 @@ export function ProductCard({
     <Link href={`/products/${product.id}`} className="block">
       <div className="aspect-square w-full overflow-hidden rounded bg-gray-100">
         {thumbnail && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            loading="lazy"
-            decoding="async"
+          <Image
             src={thumbnail}
             alt={product.name}
+            width={256}
+            height={256}
+            sizes="(max-width: 448px) 50vw, 224px"
             className="h-full w-full object-cover"
           />
         )}

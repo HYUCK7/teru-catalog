@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { ProductImage } from "@/lib/supabase/types";
 
@@ -25,12 +26,12 @@ export function DesignPicker({
                 checked ? "border-black ring-2 ring-black" : ""
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                loading="lazy"
-                decoding="async"
+              <Image
                 src={image.image_url}
                 alt={`디자인 ${index + 1}`}
+                width={256}
+                height={256}
+                sizes="(max-width: 448px) 50vw, 224px"
                 className="aspect-square w-full object-cover"
               />
               <span
